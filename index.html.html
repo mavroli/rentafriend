@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#24102f">
+  <meta name="description" content="Discover companionship profiles and opportunities on Mavroli. Explore profiles, review details and connect through mavroli.com.">
+  <title>Mavroli | Discover Profiles. Connect. Grow.</title>
+  <link rel="canonical" href="https://mavroli.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mavroli | Discover Profiles. Connect. Grow.">
+  <meta property="og:description" content="Explore companionship profiles and discover opportunities on Mavroli.">
+  <meta property="og:url" content="https://mavroli.com/">
+  <meta name="twitter:card" content="summary">
+  <style>
+    :root {
+      --ink: #24102f;
+      --ink-2: #40234c;
+      --muted: #746a7c;
+      --purple: #7136a8;
+      --purple-2: #a44bd0;
+      --lavender: #f3eafa;
+      --gold: #e8bd62;
+      --gold-2: #ffdf91;
+      --paper: #fffdfb;
+      --white: #fff;
+      --line: rgba(50, 25, 65, .10);
+      --shadow: 0 24px 70px rgba(44, 18, 59, .12);
+      --radius: 26px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .wrap { width: min(1160px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      background: rgba(36,16,47,.94); backdrop-filter: blur(16px);
+    }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: white; font-weight: 900; letter-spacing: .13em; font-size: 17px; }
+    .brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 14px;
+      color: #2a1234; font-family: Georgia, serif; font-size: 26px; font-weight: 900;
+      background: linear-gradient(145deg, #fff0bd, var(--gold)); box-shadow: 0 7px 24px rgba(232,189,98,.24);
+    }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: rgba(255,255,255,.76); font-size: 13px; font-weight: 650; }
+    .nav-links a:hover { color: var(--gold-2); }
+    .nav-cta { color: var(--ink) !important; background: linear-gradient(135deg, var(--gold-2), var(--gold)); padding: 11px 17px; border-radius: 999px; font-weight: 850; }
+    .menu-btn { display: none; border: 1px solid rgba(255,255,255,.24); color: white; background: transparent; padding: 9px 12px; border-radius: 12px; font-size: 19px; }
+
+    .hero {
+      position: relative; overflow: hidden; color: white;
+      background:
+        radial-gradient(circle at 82% 22%, rgba(173,87,210,.30), transparent 27%),
+        radial-gradient(circle at 72% 85%, rgba(232,189,98,.13), transparent 27%),
+        linear-gradient(125deg, #24102f 0%, #3a1a50 54%, #5a2875 100%);
+      padding: 92px 0 86px;
+    }
+    .hero:before, .hero:after { content: ""; position: absolute; border: 1px solid rgba(255,223,145,.16); border-radius: 50%; pointer-events: none; }
+    .hero:before { width: 550px; height: 550px; right: -150px; top: -220px; }
+    .hero:after { width: 390px; height: 390px; right: -70px; top: -140px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 54px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--gold-2); font-size: 11px; font-weight: 850; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 25px; height: 1px; background: var(--gold); }
+    h1 { max-width: 700px; margin: 20px 0 18px; font-size: clamp(42px, 6.2vw, 72px); line-height: 1.04; letter-spacing: -.055em; font-weight: 850; }
+    h1 em { color: var(--gold-2); font-style: normal; }
+    .hero-copy { max-width: 590px; color: rgba(255,255,255,.76); font-size: 17px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 21px; border-radius: 999px; font-size: 13px; font-weight: 850; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-gold { background: linear-gradient(135deg, #ffe6a5, #dfad48); color: #2b1730; box-shadow: 0 12px 30px rgba(232,189,98,.18); }
+    .btn-outline { border: 1px solid rgba(255,255,255,.34); color: white; background: rgba(255,255,255,.06); }
+    .btn-dark { background: var(--ink); color: white; }
+    .btn-light { background: white; color: var(--ink); border: 1px solid var(--line); }
+    .domain-line { margin-top: 22px; font-size: 12px; color: rgba(255,255,255,.62); }
+    .domain-line strong { color: var(--gold-2); letter-spacing: .04em; }
+
+    .hero-art { min-height: 390px; display: grid; place-items: center; position: relative; }
+    .orbit { width: min(370px, 80vw); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(255,223,145,.45); display: grid; place-items: center; position: relative; box-shadow: 0 0 0 22px rgba(255,255,255,.025), 0 0 0 48px rgba(255,255,255,.018); }
+    .orbit:before { content: ""; position: absolute; inset: 24px; border-radius: 50%; border: 1px dashed rgba(255,255,255,.23); }
+    .monogram { width: 205px; height: 205px; display: grid; place-items: center; border-radius: 40% 60% 55% 45%; transform: rotate(-6deg); background: linear-gradient(145deg, #8d42ac, #3a174b 70%); border: 2px solid rgba(255,223,145,.75); box-shadow: 0 25px 70px rgba(0,0,0,.28), inset 0 0 38px rgba(255,255,255,.10); }
+    .monogram span { transform: rotate(6deg); color: var(--gold-2); font-family: Georgia, serif; font-size: 140px; font-weight: 800; line-height: 1; text-shadow: 0 8px 26px rgba(0,0,0,.2); }
+    .float-card { position: absolute; background: rgba(255,255,255,.96); color: var(--ink); border: 1px solid rgba(255,255,255,.75); border-radius: 16px; padding: 13px 16px; box-shadow: var(--shadow); font-size: 12px; font-weight: 800; }
+    .float-card small { display: block; color: var(--muted); font-size: 10px; font-weight: 600; margin-top: 2px; }
+    .float-one { top: 42px; left: 0; }
+    .float-two { bottom: 45px; right: 0; }
+
+    .trust-strip { background: white; border-bottom: 1px solid var(--line); }
+    .trust-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; padding: 25px 0; }
+    .trust-item { display: flex; align-items: center; justify-content: center; gap: 12px; color: var(--ink-2); font-size: 13px; font-weight: 800; }
+    .trust-icon { width: 35px; height: 35px; border-radius: 12px; display: grid; place-items: center; background: var(--lavender); color: var(--purple); font-size: 17px; }
+
+    section { scroll-margin-top: 92px; }
+    .section { padding: 85px 0; }
+    .section-head { max-width: 690px; margin: 0 auto 42px; text-align: center; }
+    .section-kicker { color: var(--purple); font-size: 11px; font-weight: 900; letter-spacing: .18em; text-transform: uppercase; }
+    h2 { margin: 12px 0; font-size: clamp(30px, 4vw, 44px); letter-spacing: -.045em; line-height: 1.12; }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature { padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: white; box-shadow: 0 12px 36px rgba(44,18,59,.045); }
+    .feature-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 15px; background: var(--lavender); color: var(--purple); font-size: 21px; }
+    .feature h3 { margin: 20px 0 8px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .how { background: #f8f4fb; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; counter-reset: step; }
+    .step { padding: 25px; border-radius: 20px; background: white; border: 1px solid var(--line); }
+    .step-no { color: var(--purple); font-size: 12px; font-weight: 900; letter-spacing: .14em; }
+    .step h3 { margin: 12px 0 7px; font-size: 17px; }
+    .step p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    .join-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: 42px; border-radius: 28px; color: white; background: linear-gradient(120deg, #321440, #632b7b); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+    .join-panel:after { content: "M"; position: absolute; right: 160px; top: -80px; color: rgba(255,255,255,.045); font-family: Georgia,serif; font-size: 290px; font-weight: 900; pointer-events: none; }
+    .join-panel > * { position: relative; z-index: 1; }
+    .join-panel h2 { margin: 8px 0 10px; font-size: clamp(27px,4vw,40px); }
+    .join-panel p { max-width: 650px; color: rgba(255,255,255,.73); margin: 0; font-size: 14px; line-height: 1.8; }
+
+    .safety { display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 16px; padding: 23px; border-radius: 20px; background: #fff9ea; border: 1px solid rgba(196,148,54,.22); }
+    .safety-icon { width: 42px; height: 42px; border-radius: 14px; background: #f7e8bd; display: grid; place-items: center; font-size: 20px; }
+    .safety h3 { margin: 0 0 5px; font-size: 15px; }
+    .safety p { margin: 0; color: #756746; font-size: 12px; line-height: 1.8; }
+
+    .final-cta { text-align: center; padding: 76px 22px; background: linear-gradient(180deg, #f7f0fb, #fffdfb); }
+    .final-cta h2 { max-width: 650px; margin: 10px auto 13px; }
+    .final-cta p { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .final-cta .hero-actions { justify-content: center; }
+    footer { padding: 28px 0; color: rgba(255,255,255,.65); background: #1e0d29; font-size: 12px; }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--gold-2); }
+
+    @media (max-width: 820px) {
+      .nav-links { gap: 16px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 26px; }
+      .hero { padding: 70px 0 58px; }
+      .hero-art { min-height: 330px; }
+      .orbit { width: 290px; }
+      .monogram { width: 165px; height: 165px; }
+      .monogram span { font-size: 112px; }
+      .feature-grid, .steps { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 1160px); }
+      .nav { min-height: 68px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: #2a1237; flex-direction: column; align-items: stretch; gap: 16px; border-top: 1px solid rgba(255,255,255,.12); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 5px 0; }
+      .nav-links .nav-cta { text-align: center; padding: 12px 16px; }
+      h1 { font-size: clamp(40px, 12vw, 56px); letter-spacing: -.05em; }
+      .hero-copy { font-size: 15px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .btn { width: 100%; }
+      .hero-art { min-height: 290px; }
+      .orbit { width: 245px; }
+      .monogram { width: 140px; height: 140px; }
+      .monogram span { font-size: 94px; }
+      .float-one { left: -4px; top: 20px; }
+      .float-two { right: -4px; bottom: 20px; }
+      .trust-grid { grid-template-columns: 1fr; gap: 13px; padding: 20px 0; }
+      .trust-item { justify-content: flex-start; }
+      .section { padding: 64px 0; }
+      .feature-grid, .steps { grid-template-columns: 1fr; }
+      .feature { padding: 23px; }
+      .join-panel { grid-template-columns: 1fr; padding: 28px 23px; }
+      .join-panel .btn { width: auto; }
+      .join-panel:after { right: -10px; top: -55px; font-size: 210px; }
+      .safety { grid-template-columns: 1fr; }
+      .footer-row { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Mavroli",
+    "url": "https://mavroli.com/",
+    "description": "A profile discovery platform for companionship profiles and opportunities."
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="https://mavroli.com/" aria-label="Mavroli home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>MAVROLI</span>
+      </a>
+      <button class="menu-btn" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav" id="menuButton">☰</button>
+      <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#how">How it works</a>
+        <a href="#profiles">For profiles</a>
+        <a href="#safety">Trust &amp; safety</a>
+        <a class="nav-cta" href="https://mavroli.com/">Visit mavroli.com ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="discover">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Connect. Discover. Grow.</span>
+          <h1>Good company.<br><em>New possibilities.</em></h1>
+          <p class="hero-copy">Explore companionship profiles, discover social experiences and find opportunities to create your own profile. Start with Mavroli and take the next step at mavroli.com.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://mavroli.com/">Explore Mavroli.com <span aria-hidden="true">↗</span></a>
+            <a class="btn btn-outline" href="https://mavroli.com/login-signup/">Join as a profile <span aria-hidden="true">→</span></a>
+          </div>
+          <p class="domain-line">Official website <strong>mavroli.com</strong></p>
+        </div>
+        <div class="hero-art" aria-label="Mavroli brand monogram illustration">
+          <div class="orbit"><div class="monogram"><span>M</span></div></div>
+          <div class="float-card float-one">✦ Discover profiles<small>Browse profile details</small></div>
+          <div class="float-card float-two">◎ Create your profile<small>Set your preferences</small></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><span class="trust-icon">✓</span> Clear profile information</div>
+        <div class="trust-item"><span class="trust-icon">★</span> Reviews &amp; ratings</div>
+        <div class="trust-item"><span class="trust-icon">↗</span> Simple booking requests</div>
+      </div>
+    </div>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">A simple place to start</span>
+          <h2>Discover. Connect. Move forward.</h2>
+          <p>Use Mavroli to explore profiles and opportunities with clear information at each step.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">⌕</span>
+            <h3>Explore profiles</h3>
+            <p>Browse available profiles and review the details, activities, preferences and information shared by each member.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">♡</span>
+            <h3>Choose thoughtfully</h3>
+            <p>Check availability, profile information, pricing and meeting preferences before you send a request.</p>
+          </article>
+          <article class="feature">
+            <span class="feature-icon" aria-hidden="true">✦</span>
+            <h3>Connect on your terms</h3>
+            <p>Follow the platform's booking process and confirm the details directly through the appropriate Mavroli flow.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section how" id="profiles">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-kicker">For profile creators</span>
+          <h2>Build a profile that reflects you.</h2>
+          <p>Create your profile, share your preferences and set the availability and rates shown on your profile.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-no">STEP 01</span>
+            <h3>Create your profile</h3>
+            <p>Register on Mavroli and add the information people need to understand your profile.</p>
+          </article>
+          <article class="step">
+            <span class="step-no">STEP 02</span>
+            <h3>Set your preferences</h3>
+            <p>Choose the activities you offer and share your availability, meeting preferences and rates.</p>
+          </article>
+          <article class="step">
+            <span class="step-no">STEP 03</span>
+            <h3>Manage requests</h3>
+            <p>Review incoming requests and manage your profile through the Mavroli platform.</p>
+          </article>
+        </div>
+        <div style="text-align:center;margin-top:30px">
+          <a class="btn btn-dark" href="https://mavroli.com/login-signup/">Create your Mavroli profile ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <div class="wrap">
+        <div class="join-panel">
+          <div>
+            <span class="eyebrow">Your next step starts here</span>
+            <h2>Make your Mavroli profile count.</h2>
+            <p>Explore the platform, review the available information and choose the path that suits you. Visit mavroli.com to browse profiles or create an account.</p>
+          </div>
+          <a class="btn btn-gold" href="https://mavroli.com/login-signup/">Join Mavroli.com ↗</a>
+        </div>
+        <div class="safety" style="margin-top:22px">
+          <div class="safety-icon" aria-hidden="true">盾</div>
+          <div>
+            <h3>Take a moment to review the details</h3>
+            <p>Check profile information, service details, payment and cancellation terms before confirming. A platform profile review is not a guarantee of identity, service quality or personal safety. Use your judgement and report suspicious activity through the platform.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="wrap">
+        <span class="section-kicker">The official Mavroli platform</span>
+        <h2>Ready to explore what’s next?</h2>
+        <p>Browse profiles, discover opportunities and get started directly on Mavroli.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="https://mavroli.com/">Go to mavroli.com ↗</a>
+          <a class="btn btn-light" href="https://mavroli.com/login-signup/">Login / Create account</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <a class="brand" href="https://mavroli.com/"><span class="brand-mark" aria-hidden="true">M</span><span>MAVROLI</span></a>
+      <div>© <span id="year">2026</span> Mavroli. Connect. Discover. Grow.</div>
+      <div class="footer-links">
+        <a href="https://mavroli.com/">mavroli.com</a>
+        <a href="https://mavroli.com/">Browse profiles</a>
+        <a href="https://mavroli.com/login-signup/">Join as a profile</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const mainNav = document.getElementById('mainNav');
+    menuButton.addEventListener('click', () => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+    mainNav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mainNav.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
